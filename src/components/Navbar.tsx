@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Search, ShoppingCart, Menu } from "lucide-react";
-import { N8N_FORM_URL } from "../config";
+import { N8N_CHAT_URL, N8N_FORM_URL } from "../config";
 
 export default function Navbar() {
 	const [scrolled, setScrolled] = useState(false);
@@ -73,7 +73,7 @@ export default function Navbar() {
 						<ShoppingCart size={18} />
 					</button>
 					<button
-						onClick={() => window.open(N8N_FORM_URL, "_blank")}
+						onClick={() => window.open(N8N_CHAT_URL, "_blank")}
 						className='hidden md:inline-block bg-terracotta text-white px-4 py-2 rounded-md'
 					>
 						Ask Us

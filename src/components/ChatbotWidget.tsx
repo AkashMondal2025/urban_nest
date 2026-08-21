@@ -16,7 +16,7 @@ export default function ChatbotWidget() {
 
 	return (
 		<div className='fixed right-4 bottom-4 z-50'>
-			{open && (
+			{/* {open && (
 				<motion.div
 					initial={{ scale: 0.95, opacity: 0 }}
 					animate={{ scale: 1, opacity: 1 }}
@@ -68,9 +68,13 @@ export default function ChatbotWidget() {
 						</button>
 					</form>
 				</motion.div>
-			)}
+			)} */}
 			<button
-				onClick={() => setOpen((v) => !v)}
+				// onClick={() => setOpen((v) => !v)}
+				onClick={() =>
+					(window.location.href =
+						"https://akash456789.app.n8n.cloud/webhook/4ebf4167-922c-4cad-a696-f201cfea7bfc/chat")
+				}
 				className='mt-2 bg-terracotta text-white p-3 rounded-full shadow-lg'
 			>
 				{open ? "×" : "Ask"}

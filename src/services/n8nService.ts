@@ -1,22 +1,22 @@
 import axios from "axios";
-
-const QUERY_URL = import.meta.env.VITE_N8N_QUERY_WEBHOOK_URL || "";
-const CHAT_URL = import.meta.env.VITE_N8N_CHATBOT_WEBHOOK_URL || "";
+import { N8N_QUERY_URL, N8N_CHAT_URL } from "../config";
 
 export async function sendQuery(payload: Record<string, any>) {
-	if (!QUERY_URL) throw new Error("VITE_N8N_QUERY_WEBHOOK_URL not configured");
-	const body = { ...payload };
-	const res = await axios.post(QUERY_URL, body, {
+	if (!N8N_QUERY_URL) throw new Error("VITE_N8N_QUERY_WEBHOOK_URL not configured");
+	const res = await axios.post(N8N_QUERY_URL, payload, {
 		headers: { "Content-Type": "application/json" },
 	});
 	return res.data;
 }
 
 export async function sendChatMessage(message: string, sessionId?: string) {
-	if (!CHAT_URL) throw new Error("VITE_N8N_CHATBOT_WEBHOOK_URL not configured");
-	const body = { message, sessionId };
-	const res = await axios.post(CHAT_URL, body, {
-		headers: { "Content-Type": "application/json" },
-	});
+	if (!N8N_CHAT_URL) throw new Error("VITE_N8N_CHATBOT_WEBHOOK_URL not configured");
+	const res = await axios.post(
+		N8N_CHAT_URL,
+		{ message, sessionId },
+		{ headers: { "Content-Type": "application/json" } },
+	);
+	console.log(res);
+
 	return res.data;
 }
